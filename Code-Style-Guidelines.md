@@ -15,6 +15,7 @@
 * Do not use Hungarian notation. Don't even put "m_" in front of member varaible names. The only exception is putting "i" in front of interface names.
 * Comments should be written in the doxygen style.
 * This is not C, and this is not the 80s. Don't use C-style naming, where all the vowels and half of the consonants are absent from names. Spell things out.
+* Try to avoid `using namespace X` statements. This is especially important for namespace std. Leave the type names and function names with the namespace prefix in front of them. This will avoid name collisions.
  
 # Java Guidelines
 * Use Java 8. Take full advantage of the features it provides.
