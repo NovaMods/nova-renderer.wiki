@@ -6,6 +6,8 @@
 * Make sure your code compiles and runs properly before submitting it.
 * Put spaces around binary operators (+, -, *, etc). This vastly improves code readability.
 * Use descriptive variable names. This should go without saying, but I see plenty of code with one-letter variable names. If your variable name only has one letter, there better be a good reason for it.
+* Prefer exceptions over error codes
+* Never have an empty catch block. Never. At the bare minimum, catch blocks should log the exceptions so we know what went wrong.
  
 # C++ Guidelines
 * Use C++14. We're not writing C-with-classes. Take full advantage of C++'s language features.
