@@ -1,7 +1,7 @@
 So, you want to build Nova? AND you want to run it? You're asking for a lot, my friend. Fortunately, I have everything right here on this little card...
 
 
-1) Install Minecraft. I assume you know how to do that. Be sure you acquire version 1.9. There's a chance Nova will work with other versions, but I make no garuntees.
+1) Install Minecraft. I assume you know how to do that. Be sure you acquire version 1.9. There's a chance Nova will work with other versions, but I make no guarantees.
 
 2) Install MCP. You'll want [this one](http://www.modcoderpack.com/website/content/mcp-924), because it's made for Minecraft 1.9. Then you have to unpack MCP. I forget how exactly to do that, but I think you run the "decompile.bat" script.
 
