@@ -7,7 +7,7 @@ So, you want to build Nova? AND you want to run it? You're asking for a lot, my 
 
 3) Download Nova. Open your favorite command-line interface and navigate to your MCP folder. Then, type "git clone https://github.com/NovaMods/nova-renderer.git ." into your terminal. That should clone Nova into the MCP directory. If not, whoops. However you do it, you'll want the root of MCP and the root of Nova to be the same.
 
-4) Apply the patches. They're all in [the ptches folder](https://github.com/NovaMods/nova-renderer/tree/master/src/minecraft/patches). The first linein each file tells you the path to the file. Then, there's the line number with what the line should be. Put these lines above whatever line is there now. So if you had
+4) Apply the patches. They're all in [the patches folder](https://github.com/NovaMods/nova-renderer/tree/master/src/minecraft/patches). The first linein each file tells you the path to the file. Then, there's the line number with what the line should be. Put these lines above whatever line is there now. So if you had
 
 ```java
 1    void main() {
