@@ -38,8 +38,8 @@ Table of shaders (modified from https://github.com/sp614x/optifine/blob/master/O
 
 | Id | Name                        | Render                               | When not defined use  |
 |----|-----------------------------|--------------------------------------|---------------------- |
-|  0 | gui                         | gui, menus                           | <builtin shader>      |
-|  1 | gbuffers_basic              | leash, block selection box           | <builtin shader>      |
+|  0 | gui                         | gui, menus                           | \<builtin shader\>      |
+|  1 | gbuffers_basic              | leash, block selection box           | \<builtin shader\>      |
 |  2 | gbuffers_textured           | particles                            | gbuffers_basic        |
 |  3 | gbuffers_textured_lit       | lit_particles, world border          | gbuffers_textured     |
 |  4 | gbuffers_skybasic           | sky, horizon, stars, void            | gbuffers_basic        |
@@ -54,13 +54,13 @@ Table of shaders (modified from https://github.com/sp614x/optifine/blob/master/O
 | 13 | gbuffers_spidereyes         | eyes of spider, enderman and dragon  | gbuffers_textured     |
 | 14 | gbuffers_hand               | hand in first person                 | gbuffers_textured_lit |
 | 15 | gbuffers_weather            | rain, snow                           | gbuffers_textured_lit |
-| 16 | composite                   | <composite>                          | <none>                |
-| 17 | composite1                  | <composite>                          | <none>                |
-| 18 | composite2                  | <composite>                          | <none>                |
-| 19 | composite3                  | <composite>                          | <none>                |
-| 20 | composite4                  | <composite>                          | <none>                |
-| 21 | composite5                  | <composite>                          | <none>                |
-| 22 | composite6                  | <composite>                          | <none>                |
-| 23 | composite7                  | <composite>                          | <none>                |
-| 24 | final                       | <final>                              | <none>                |
-| 25 | shadow                      | everything in shadow pass            | <none>                |
+| 16 | composite                   | \<composite\>                          | \<none\>                |
+| 17 | composite1                  | \<composite\>                          | \<none\>                |
+| 18 | composite2                  | \<composite\>                          | \<none\>                |
+| 19 | composite3                  | \<composite\>                          | \<none\>                |
+| 20 | composite4                  | \<composite\>                          | \<none\>                |
+| 21 | composite5                  | \<composite\>                          | \<none\>                |
+| 22 | composite6                  | \<composite\>                          | \<none\>                |
+| 23 | composite7                  | \<composite\>                          | \<none\>                |
+| 24 | final                       | \<final\>                              | \<none\>                |
+| 25 | shadow                      | everything in shadow pass            | \<none\>                |
