@@ -5,7 +5,7 @@ Nova allows you to customize many parts of how it acts
 ## Shadow
 
 | Name | Type | Default Value | Effect | GLSL 120 only? |
-|---|---|---|--|--|
+|---|:---:|---|--|--|
 | shadowMapResolution | int | 1024 | Determines the resolution of the shadow map | No |
 | shadowFOV | float | 90.0 | The field of view to use when rendering the shadow map | No |
 | shadowIntervalSize | float | 2.0 | Not really sure. Mostly seems to do nothing. I'll investigate | No |
