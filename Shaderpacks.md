@@ -35,6 +35,7 @@ A Render Pass is a shader program, geometry to render, textures to bind, some sh
 ## Default Render Passes
 
 Table of shaders (modified from https://github.com/sp614x/optifine/blob/master/OptiFineDoc/doc/shaders.txt)
+
 | Id | Name                        | Render                               | When not defined use  |
 |----|-----------------------------|--------------------------------------|---------------------- |
 |  0 | gui                         | gui, menus                           | <builtin shader>      |
