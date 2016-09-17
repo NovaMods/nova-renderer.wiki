@@ -4,11 +4,77 @@ Nova allows you to customize many parts of how it acts
 
 ## Buffer Formats
 
-Nova allows you to set the format of the buffers that each shader program renders to. You set the format for each shader program, but the rules are a little complex. When Nova finds a shader program which defines some buffer formats, all shaders programs before that program which do not explicitly set a buffer's format inherit the format from the shader program which does set a format. This works the same way in the other direction - the first shader program to define a format for a buffer also sets the format for that buffer for any subsequent shader programs.
+Nova allows you to set the format of the buffers that each shader program renders to. You set the format for each shader program, but the rules are a little complex. When Nova finds a shader program which defines some buffer formats, all subsequent shader programs will use those buffer formats. Additionally, the buffer formats defined in the composite pass are used for the gbuffers unless you explicitly define a format for a gbuffer texture.
 
-I don't think i explained that very well, so here's an example.
+Here's a breakdown of all the buffer formatting options available:
 
-Let's say I have a shaderpack where gbuffers_terrain sets the format of colortex0 to RGB16, composite sets the format of colortex3 to RGB8, and composite4 sets the format of colortex0 to RGB8 and the format of colortex1 to RGBA32F. Before gbuffers_terrain
+| Name | Type | Default Value | Effect | GLSL 120 only? |
+|---|---|---|---|---|
+| gcolorFormat | BufferFormat | RGB8 | Sets the format of colortex0 | Yes |
+| colortex0Format | BufferFormat | RGB8 | Sets the format of colortex0 | No |
+| gdepthFormat | BufferFormat | RGB8 | Sets the format of colortex1 | Yes |
+| colortex1Format | BufferFormat | RGB8 | Sets the format of colortex1 | No |
+| gnormalFormat | BufferFormat | RGB8 | Sets the format of colortex2 | Yes |
+| colortex2Format | BufferFormat | RGB8 | Sets the format of colortex2 | No |
+| compositeFormat | BufferFormat | RGB8 | Sets the format of colortex3 | Yes |
+| colortex3Format | BufferFormat | RGB8 | Sets the format of colortex3 | No |
+| gaux1Format | BufferFormat | RGB8 | Sets the format of colortex4 | Yes |
+| colortex4Format | BufferFormat | RGB8 | Sets the format of colortex4 | No |
+| gaux2Format | BufferFormat | RGB8 | Sets the format of colortex5 | Yes |
+| colortex5Format | BufferFormat | RGB8 | Sets the format of colortex5 | No |
+| gaux3Format | BufferFormat | RGB8 | Sets the format of colortex6 | Yes |
+| colortex6Format | BufferFormat | RGB8 | Sets the format of colortex6 | No |
+| gaux4Format | BufferFormat | RGB8 | Sets the format of colortex7 | Yes |
+| colortex7Format | BufferFormat | RGB8 | Sets the format of colortex7 | No |
+
+Note that some values are only available in GLSL 120
+
+BufferFormat means that you can use any of these values:
+
+Buffer Formats
+===============
+1. 8-bit normalized  
+ R8  
+ RG8  
+ RGB8  
+ RGBA8  
+2. 8-bit signed normalized  
+ R8_SNORM  
+ RG8_SNORM  
+ RGB8_SNORM  
+ RGBA8_SNORM  
+3. 16-bit normalized  
+ R16  
+ RG16  
+ RGB16  
+ RGBA16  
+4. 16-bit signed normalized   
+ R16_SNORM  
+ RG16_SNORM  
+ RGB16_SNORM  
+ RGBA16_SNORM  
+5. 32-bit float       
+ R32F  
+ RG32F   
+ RGB32F  
+ RGBA32F  
+6. 32-bit integer  
+ R32I  
+ RG32I  
+ RGB32I  
+ RGBA32I  
+7. 32-bit unsigned integer   
+ R32UI  
+ RG32UI  
+ RGB32UI  
+ RGBA32UI  
+8. Mixed  
+ R3_G3_B2  
+ RGB5_A1  
+ RGB10_A2  
+ R11F_G11F_B10F
+
+By default, every shader program can write to every buffer. Data in the buffers is not preserved between frames. This can be a huge problem if you're not expecting it. Thus, Nova allows you to define your "draw buffers". Defining draw buffers tells Nova that you only want to write to specific buffers, which allows the data in the buffers you're not writing to to be preserved. You can specify draw buffers through a comment in the source code of your shader or in the JSON settings file. If you use a comment, it'd look something like `/* DRAWBUFFERS:025 */` whereas if you used JSON, it's look like `"drawBuffers": [0, 2, 5]`.
 
 ## Shadow
 
@@ -61,3 +127,7 @@ You'll notice that there are a number of redundant shadow options. If you use GL
 | noiseTextureResolution | int | 256 | The resolution of the noise texture. Not sure why this is important, actually | No |
 
 I don't actually know what all these do. Looks like there's an opportunity to learn!
+
+References
+==========
+https://raw.githubusercontent.com/sp614x/optifine/master/OptiFineDoc/doc/shaders.txt
