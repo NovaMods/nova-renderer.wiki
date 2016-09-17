@@ -4,7 +4,11 @@ Nova allows you to customize many parts of how it acts
 
 ## Buffer Formats
 
-Nova allows you to set the format of the buffers that your shader renders to
+Nova allows you to set the format of the buffers that each shader program renders to. You set the format for each shader program, but the rules are a little complex. When Nova finds a shader program which defines some buffer formats, all shaders programs before that program which do not explicitly set a buffer's format inherit the format from the shader program which does set a format. This works the same way in the other direction - the first shader program to define a format for a buffer also sets the format for that buffer for any subsequent shader programs.
+
+I don't think i explained that very well, so here's an example.
+
+Let's say I have a shaderpack where gbuffers_terrain sets the format of colortex0 to RGB16, composite sets the format of colortex3 to RGB8, and composite4 sets the format of colortex0 to RGB8 and the format of colortex1 to RGBA32F. Before gbuffers_terrain
 
 ## Shadow
 
