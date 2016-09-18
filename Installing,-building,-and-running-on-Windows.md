@@ -6,8 +6,8 @@ So, you want to run Nova, eh? There's a couple things you need to know:
 
 With that in mind, let's get started!
 
-### Step 0: Set up your environment
-#### Step 0.1: PowerShell
+### Set up your environment
+#### PowerShell
 Chances are, you've never used Windows PowerShell before. If you have, and if you can run scripts on it, you can skip this section and just open PowerShell.
 
 First things first: open PowerShell. You can do this by opening your Start menu and finding the "Windows PowerShell" folder. Click on the link that says "Windows PowerShell". On Windows 10 it should look like this:
@@ -28,7 +28,7 @@ Close PowerShell. We're going to be changing some environment variables pretty s
 
 Now PowerShell is ready to go!
 
-#### Step 0.2: Build Environment
+#### Build Environment
 If you want to build Nova, you're going to have to set up an environment to build Nova in. Luckily for you, this is pretty simple.
 
 I (DethRaid) use MinGW 64 5. We will eventually support Visual Studio 2015, but not yet. So, you'll need to install MinGW 64. If you already have MinGW 64 version 5 or later installed (gcc version 4.9 or later) then you're good to go and you can skip this step.
@@ -41,40 +41,27 @@ To verify that you set the PATH for MinGW correctly, close PowerShell and re-ope
 
 At this point, you should have a PowerShell that can run scripts, and a MinGW whose commands are accessible from within PowerShell. We're almost ready to set up Nova.
 
-#### 0.3: Install the Java Development Kit
-Nova uses Java, so you're going to have to install the Java Development Kit (JDK). If you already have JDK 1.8 installed, you can skip this step.
+#### Other Programs
+Nova relies on a number of other programs being present on your hard drive:
 
-Go to [the JDK homepage](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) and download the latest version of the JDK. Run the installer. It should install itself and set all the proper environment variables. To ensure that it installed correctly, open up a new PowerShell window and type in `java -version`. If it says something like "command not found" then you don't have the JDK properly installed.
-
-#### 0.4: Install Git
-If you already have Git installed, you can skip this step.
-
-Go to [the Git website](https://git-scm.com/downloads) and download Git for your system. Run the installer. Be sure to select either "Use Git from the Windows Command Prompt" or "Use Git and optional Unix tools from the Windows Command Prompt".
-
-You can make sure that Git installed correctly by opening up a new PowerShell window and typing in `git --version`. If you see something like "command not found" then you don't have Git properly installed.
-
-#### 0.5: Run Minecraft 1.10
-Nova is built off of Minecraft 1.10, so you'll have to run 1.10 at least once. Poke around online for documentation on how to run a specific Minecraft version.
+* Git - download Nova and dependencies
+* CMake - build C++ code
+* Gradle - build Java code
+* Minecraft 1.10 - You have to run Minecraft 1.10 at least once before trying to set up Nova, otherwise you won't be able to run Nova and you'll get a million errors
 
 That should be it; your environment is now set up for building Nova. If you follow all these steps and Nova doesn't compile, be sure to let me know. There's a link to our Discord in this project's readme; that's the best place to contact me.
 
-### Step 1: Clone the Git Repo
+#### C++ Runtime DLL
+There
+
+### Clone the Git Repo
 Open up PowerShell. Navigate to wherever you want to put the Nova development files (anywhere is fine). Type in `git clone https://github.com/NovaMods/nova-renderer.git`. This will download the Nova project files onto your computer. Then, type in `Set-Location nova-renderer`. This will set your current working directory (CWD) to the directory where Nova is.
 
-### Step 2: Set up Nova
-From the directory where you downloaded Nova, type `.\nova.ps1 -setup`. This will download and extract MCP, decompile Minecraft 1.10, and move all the MCP files to the correct location. Yay!
+### Set up Nova
+From the directory where you downloaded Nova, type `.\nova.ps1 -setup`. This will download and extract MCP, decompile Minecraft 1.10, and move all the MCP files to the correct location, inject the Nova hooks into the decompiled Minecraft, and download all the C++ dependencies. This should do everything it needs to.
 
-Now you'll need to download two libraries. The first, GLM, is easy. You'll want to run these commands:
+### Compile Nova
+Open PowerShell and navigate to the directory that you downloaded Nova to in Step 2. Type in `.\nova.ps1 -build`. This will compile Nova. We're currently re-organizing the Nova source code, so the C++ code will fail to compile. Will fix soon.
 
-```Set-Location src\native\src\3rdparty
-git clone https://github.com/g-truc/glm.git```
-
-That will install GLM. This is good.
-
-Next, you'll need GLFW. I'm going to type this later, or maybe make CMake do it.
-
-### Step 3: Compile Nova
-Open PowerShell and navigate to the directory that you downloaded Nova to in Step 2. Type in `.\nova.ps1 -build`. This will compile Nova. Hopefully it doesn't yell at you too much, but if it does let us know through our Discord server.
-
-### Step 4: Run Nova
-Open PowerShell and navigate to the directory that you downloaded Nova to in Step 2. Type in `.\nova.ps1 -run`. This will run Nova, and will probably show you a ton of errors. Maybe it won't, I'm not sure. Either way, please let us know through the Discord so we can fix and problems you might have
+### Run Nova
+Currently, the best way to run Nova is through IntelliJ. Download IntelliJ, then import the gradle project. You'll want to create a new run configuration. The main class should be `Start` with no package qualifiers, and the working directory should be `jars`. There's a good chance you'll want to set `jna.library.path` to `versions/1.10/1.10-natives` as well. You can then run that run configuration. Assuming everything works properly (it probably doesn't) you'll see the Minecraft window pop up, along with another window. Once Minecraft has fully loaded, the other window should show pink rectangles in the same shape and location as the GUI buttons in Minecraft. Congradulations, you're running Nova!
