@@ -52,7 +52,7 @@ Nova relies on a number of other programs being present on your hard drive:
 That should be it; your environment is now set up for building Nova. If you follow all these steps and Nova doesn't compile, be sure to let me know. There's a link to our Discord in this project's readme; that's the best place to contact me.
 
 #### C++ Runtime DLL
-There
+There's one more thing. Go to your MinGW bin directory from a little earlier. There should be a file called `libstdc++-6.dll` in there. Copy that file into the `jars/versions/1.10/1.10-natives` directory inside your Nova directory.
 
 ### Clone the Git Repo
 Open up PowerShell. Navigate to wherever you want to put the Nova development files (anywhere is fine). Type in `git clone https://github.com/NovaMods/nova-renderer.git`. This will download the Nova project files onto your computer. Then, type in `Set-Location nova-renderer`. This will set your current working directory (CWD) to the directory where Nova is.
