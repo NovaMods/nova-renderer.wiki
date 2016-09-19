@@ -61,7 +61,7 @@ Open up PowerShell. Navigate to wherever you want to put the Nova development fi
 From the directory where you downloaded Nova, type `.\nova.ps1 -setup`. This will download and extract MCP, decompile Minecraft 1.10, and move all the MCP files to the correct location, inject the Nova hooks into the decompiled Minecraft, and download all the C++ dependencies. This should do everything it needs to.
 
 ### Compile Nova
-Open PowerShell and navigate to the directory that you downloaded Nova to in Step 2. Type in `.\nova.ps1 -build`. This will compile Nova. We're currently re-organizing the Nova source code, so the C++ code will fail to compile. Will fix soon.
+Open PowerShell and navigate to the directory that you downloaded Nova to in Step 2. Type in `.\nova.ps1 -build`. This will compile Nova.
 
 ### Run Nova
 Currently, the best way to run Nova is through IntelliJ. Download IntelliJ, then import the gradle project. You'll want to create a new run configuration. The main class should be `Start` with no package qualifiers, and the working directory should be `jars`. There's a good chance you'll want to set `jna.library.path` to `versions/1.10/1.10-natives` as well. You can then run that run configuration. Assuming everything works properly (it probably doesn't) you'll see the Minecraft window pop up, along with another window. Once Minecraft has fully loaded, the other window should show pink rectangles in the same shape and location as the GUI buttons in Minecraft. Congradulations, you're running Nova!
