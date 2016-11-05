@@ -52,7 +52,7 @@ Nova relies on a number of other programs being present on your hard drive:
 That should be it; your environment is now set up for building Nova. If you follow all these steps and Nova doesn't compile, be sure to let me know. There's a link to our Discord in this project's readme; that's the best place to contact me.
 
 ### Clone the Git Repo
-Open up PowerShell. Navigate to wherever you want to put the Nova development files (anywhere is fine). Type in `git clone https://github.com/NovaMods/nova-renderer.git`. This will download the Nova project files onto your computer. Then, type in `Set-Location nova-renderer`. This will set your current working directory (CWD) to the directory where Nova is.
+Open up PowerShell. Navigate to wherever you want to put the Nova development files (anywhere within your user folder is fine. Putting it in system32 will probably cause problems). Type in `git clone https://github.com/NovaMods/nova-renderer.git`. This will download the Nova project files onto your computer. Then, type in `Set-Location nova-renderer`. This will set your current working directory (CWD) to the directory where Nova is.
 
 ### Set up Nova
 From the directory where you downloaded Nova, type `.\nova.ps1 -setup`. This will download and extract MCP, decompile Minecraft 1.10, and move all the MCP files to the correct location, inject the Nova hooks into the decompiled Minecraft, and download all the C++ dependencies. This should do everything it needs to.
