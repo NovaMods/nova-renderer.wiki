@@ -44,10 +44,11 @@ At this point, you should have a PowerShell that can run scripts, and a MinGW wh
 #### Other Programs
 Nova relies on a number of other programs being present on your hard drive:
 
-* Git - download Nova and dependencies
-* CMake - build C++ code
-* Gradle - build Java code
-* Minecraft 1.10 - You have to run Minecraft 1.10 at least once before trying to set up Nova, otherwise you won't be able to run Nova and you'll get a million errors
+* [Vulkan SDK](https://lunarg.com/vulkan-sdk/) - required to compile GLFW
+* [Git](https://git-scm.com/) - download Nova and dependencies
+* [CMake](https://cmake.org/download/) - build C++ code
+* [Gradle](https://gradle.org/gradle-download/) - build Java code
+* [Minecraft 1.10](https://minecraft.net/en-us/download/) - You have to run Minecraft 1.10 at least once before trying to set up Nova, otherwise you won't be able to run Nova and you'll get a million errors
 
 That should be it; your environment is now set up for building Nova. If you follow all these steps and Nova doesn't compile, be sure to let me know. There's a link to our Discord in this project's readme; that's the best place to contact me.
 
