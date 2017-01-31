@@ -1,27 +1,23 @@
-80
-
+# Available textures
 GUI textures are put into an atlas, like entity or terrain textures
 
-Nova uses a number of textures. Here's how they might be bound:
-
-| Texture Unit | Bound Texture |
-|--------------|---------------|
-| 0 | GUI |
-| 1 | assets/minecraft/textures/gui/options_background.png |
-| 2 | Font |
-| 3 | Terrain Color |
-| 4 | Terrain Normalmap | 
-| 5 | Terrain Data |
-| 6 | Entities Color |
-| 7 | Entities Normalmap |
-| 8 | Entities Data |
-| 9 | Items |
-| 10 | World Data |
-| 11 | Particles |
-| 12 | Weather |
-| 13 | Sky |
-| 14 | assets/minecraft/textures/environment/end_sky.png |
-| 15 | assets/minecraft/textures/environment/clouds.png |
+Nova uses a number of textures. They are as follows:
+- GUI
+- minecraft:textures/gui/options_background.png
+- Font
+- Terrain Color
+- Terrain Normalmap 
+- Terrain Data
+- Entities Color
+- Entities Normalmap
+- Entities Data
+- Items
+- World Data
+- Particles
+- Weather
+- Sky
+- minecraft:textures/environment/end_sky.png
+- minecraft:textures/environment/clouds.png
 
 Here's a list of all the texture in each texture atlas:
 ### GUI
@@ -79,3 +75,25 @@ Here's a list of all the texture in each texture atlas:
 
 ### Font
 - All the textures in `assets/minecraft/textures/font`
+
+Textures whose name begins with `minecraft:` are simply textures loaded from the Minecraft jar, no processing applied.
+
+# Using Textures
+The textures in Nova are bound to texture units. In gbuffers shaders, the color texture is always bound to texture unit 0, the normalmap to texture unit 1, and the data texture to texture unit 2. For shaders which do not support normalmapping, such as `gbuffers_basic` and `gui_text`, to name a couple in the default shader setup, no garuntees are made about the contents of texture units 1 and 2.
+
+In composite and final shaders, the framebuffer attachments are bound in order to texture units 0 - 15. `colortex0` is in texture unit 0, `colortex1` is in texture unit 1, etc.
+
+The shadow textures, which are available when you're not drawing GUI elements, are bound to texture units 16 - 23. The solids shadowmap is bound to texture unit 16, the transparent shadow map (if used) is bound to texture unit 17, then the shadow color attachments are bound in order to texture units 18 - 23.
+
+## Accessing texture units
+### GLSL 120
+If you're using GLSL 120, you'll have to use the naming conventions laid down by the Shaders Mod. Nova will inject `layout` statements into your code when it transpiles your shader to GLSL 450 and everything should be beautful
+
+### GLSL 450
+Add `layout(binding = x)` statements to your texture uniform variables, where `x` is the binding point of the texture you want to use. For example, to access the color texture, normalmap, and data texture you'd have a block like:
+
+```glsl
+layout(location = 0) uniform sampler2D colorTexture;
+layout(location = 1) uniform sampler2D normalmap;
+layout(location = 2) uniform sampler2D dataTexture;
+```
