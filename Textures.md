@@ -81,7 +81,7 @@ Textures whose name begins with `minecraft:` are simply textures loaded from the
 # Using Textures
 The textures in Nova are bound to texture units. In gbuffers shaders, the color texture is always bound to texture unit 0, the normalmap to texture unit 1, and the data texture to texture unit 2. For shaders which do not support normalmapping, such as `gbuffers_basic` and `gui_text` to name a couple in the default shader setup, no garuntees are made about the contents of texture units 1 and 2.
 
-In composite and final shaders, the framebuffer attachments are bound in order to texture units 0 - 7. `colortex0` is in texture unit 0, `colortex1` is in texture unit 1, etc.
+In composite and final shaders, the framebuffer attachments are bound in order to texture units 0 - 7. `colortex0` is in texture unit 0, `colortex1` is in texture unit 1, etc. The depth textures are bound to texture unit 8 (`gdepthtex`/`depthtex0`), texture unit 9 (`depthtex1`), and texture unit 10 (`depthtex2`)
 
 The shadow textures, which are available when you're not drawing GUI elements, are bound to texture units 16 - 23. The solids shadowmap is bound to texture unit 16, the transparent shadow map (if used) is bound to texture unit 17, then the shadow color attachments are bound in order to texture units 18 - 23.
 
@@ -115,6 +115,9 @@ Custom textures will be bound to texture units 24 - 79. The exact texture unit t
 | 5 | gaux2/colortex5 |
 | 6 | gaux3/colortex6 |
 | 7 | gaux4/colortex7 |
+| 8 | gdepthtex/depthtex0 |
+| 9 | depthtex1 (if using) |
+| 10 | depthtex2 (if using) |
 | 16 | shadow/shadowtex1 |
 | 17 | watershadow/shadowtex0 (if using) |
 | 18 | shadowcolor0 |
