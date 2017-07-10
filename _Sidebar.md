@@ -1,0 +1,25 @@
+* [Home](https://github.com/NovaMods/nova-renderer/wiki)
+
+* Quick Links
+    * [Discord Chat](https://discordapp.com/invite/014ux6siiDogn9FLz)
+    * [Twitter](https://twitter.com/NovaRendererMC)
+    * [Blog](https://continuum.graphics/blog/?category=Nova)
+
+* General Documentation
+    * [Installing, building, and running on Windows](https://github.com/NovaMods/nova-renderer/wiki/Installing,-building,-and-running-on-Windows)
+
+* Bedrock Files
+    * [Simple Material File](https://github.com/NovaMods/nova-renderer/wiki/Bedrock-Shaders-Simple-Material-File-Walkthrough)
+
+* Nova-Specific Files
+    * [Nova Settings](https://github.com/NovaMods/nova-renderer/wiki/Nova-Settings)
+
+* Legacy Files
+    * [Legacy Shaderpacks](https://github.com/NovaMods/nova-renderer/wiki/Shaderpacks)
+    * [Textures](https://github.com/NovaMods/nova-renderer/wiki/Textures)
+
+* Internals
+    * [Code Style](https://github.com/NovaMods/nova-renderer/wiki/Code-Style-Guidelines)
+    * [Block Face Culling Algorithm](https://github.com/NovaMods/nova-renderer/wiki/Block-Face-Culling-Algorithm)
+    * [Sending data from Java code to C++ code](https://github.com/NovaMods/nova-renderer/wiki/Sending-data-from-Java-code-to-native-code)
+    * [Architecture](https://github.com/NovaMods/nova-renderer/wiki/Architecture)
