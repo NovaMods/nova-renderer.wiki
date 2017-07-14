@@ -48,8 +48,8 @@ Here's a list of all the texture in each texture atlas:
 
 ### Entity Data
 - All the texture in `assets/minecraft/textures/entity` whose names end in `_s`
-- All the textures in `assets/minecraft/textures/models/armor` whose names end in `_n`
-- All the textures in `assets/minecraft/textures/painting` whose names end in `_n`
+- All the textures in `assets/minecraft/textures/models/armor` whose names end in `_s`
+- All the textures in `assets/minecraft/textures/painting` whose names end in `_s`
 
 ### Items
 - All the textures in `assets/minecraft/textures/items`
