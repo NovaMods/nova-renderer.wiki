@@ -83,7 +83,7 @@ By default, every shader program can write to every buffer. Data in the buffers 
 | shadowMapResolution | int | 1024 | Determines the resolution of the shadow map | No |
 | shadowFOV | float | 90.0 | The field of view to use when rendering the shadow map | No |
 | shadowIntervalSize | float | 2.0 | Not really sure. Mostly seems to do nothing. I'll investigate | No |
-| genearteShadowMipmap | bool | true | Generate mipmaps for all shadow depth textures | No |
+| generateShadowMipmap | bool | true | Generate mipmaps for all shadow depth textures | No |
 | generateShadowColorMipmap | bool | true | Generate mipmaps for all shadow color textures | No |
 | shadowHardwareFiltering | bool | true | Enable hardware shadow filtering for the shadow depth textures | No |
 | shadowHardwareFiltering0 | bool | true | Enable hardware shadow filtering for the first shadow depth texture | No |
