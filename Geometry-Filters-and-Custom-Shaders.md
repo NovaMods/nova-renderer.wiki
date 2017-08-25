@@ -33,11 +33,11 @@ The `shaders.json` file is where you specify what objects each shader renders an
 
 As you can see, this file contains an array of objects. Each object specifies the name of a shader, the filters that are used when collecting geometry for that shader, and which shader to use as a fallback.
 
-## Shader Name
+## Name
 
-The shader name tells Nova which files to load from disk. Nova will look in the shaders` folder of your shaderpack for shader files. For example, the object with `"name": "composite"` will tell Nova to look for `shaders/composite.fsh` and `shaders/composite.frag` for the fragment shader, and `shaders/composite.vsh` and `shaders/composite.vert` for the vertex shader. Nova first tries the `frag`/`vert` extension pair, then the `fsh`/`vsh` pair, so if you have `shaders/composite.frag` and `shaders/composite.fsh` then only `shaders/composite.frag` will be loaded.
+The shader name tells Nova which files to load from disk. Nova will look in the 'shaders` folder of your shaderpack for shader files. For example, the object with `"name": "composite"` will tell Nova to look for `shaders/composite.fsh` and `shaders/composite.frag` for the fragment shader, and `shaders/composite.vsh` and `shaders/composite.vert` for the vertex shader. Nova first tries the `frag`/`vert` extension pair, then the `fsh`/`vsh` pair, so if you have `shaders/composite.frag` and `shaders/composite.fsh` then only `shaders/composite.frag` will be loaded.
 
-## Geometry Filters
+## Filters
 
 The geometry filters are in my opinion the coolest thing about Nova's shader system. They allow you to decide exactly which bits of geometry are rendered by each shader. There's a simple DSL in place for defining them:
 
