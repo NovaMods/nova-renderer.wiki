@@ -35,7 +35,7 @@ As you can see, this file contains an array of objects. Each object specifies th
 
 ## Name
 
-The shader name tells Nova which files to load from disk. Nova will look in the 'shaders` folder of your shaderpack for shader files. For example, the object with `"name": "composite"` will tell Nova to look for `shaders/composite.fsh` and `shaders/composite.frag` for the fragment shader, and `shaders/composite.vsh` and `shaders/composite.vert` for the vertex shader. Nova first tries the `frag`/`vert` extension pair, then the `fsh`/`vsh` pair, so if you have `shaders/composite.frag` and `shaders/composite.fsh` then only `shaders/composite.frag` will be loaded.
+The shader name tells Nova which files to load from disk. Nova will look in the `shaders` folder of your shaderpack for shader files. For example, the object with `"name": "composite"` will tell Nova to look for `shaders/composite.fsh` and `shaders/composite.frag` for the fragment shader, and `shaders/composite.vsh` and `shaders/composite.vert` for the vertex shader. Nova first tries the `frag`/`vert` extension pair, then the `fsh`/`vsh` pair, so if you have `shaders/composite.frag` and `shaders/composite.fsh` then only `shaders/composite.frag` will be loaded.
 
 ## Filters
 
