@@ -14,7 +14,6 @@ Nova relies on a number of other programs being installed onto your hard drive:
 * [Vulkan SDK](https://lunarg.com/vulkan-sdk/) - required to compile GLFW
 * [Git](https://git-scm.com/) - download Nova and dependencies
 * [CMake](https://cmake.org/download/) - build C++ code
-* [Gradle](https://gradle.org/gradle-download/) - build Java code
 * [Minecraft 1.10](https://minecraft.net/en-us/download/) - You have to run Minecraft 1.10 at least once before trying to set up Nova, otherwise you won't be able to run Nova and you'll get a million errors
 * [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) - (in case you didn't already have it)
 
@@ -22,10 +21,6 @@ Nova relies on a number of other programs being installed onto your hard drive:
 #### Installation of Programs:
 #### Visual Studio
 Open up the installer, and it will prompt you on which version to install, Select "Community 2017" and proceed to installing workloads. Tick the check-box for "Desktop Development with C++" and let it install. 
-
-#### Gradle
-Download the Gradle 4.0 zip and extract it. You should find a folder called "gradle-4.0", place that folder in 
-`C:/Program Files`.
 
 #### Git
 Download the git installer and go through the installation process. Note that nothing should be changed, and all default options should be selected during the install.
@@ -36,7 +31,7 @@ All other programs should install without any required option changes.
 
 Right click the Windows Logo (Typically located in the bottom left corner of your screen) and select System. In the right column under "Related Setting" Click on "System info". Once it opens a window in control center, click "Advanced system settings". Once the System Properties window opens, click on the Advanced tab, and find "Environment Variables"
 
-Select "Path" and click edit, Select New and paste this `C:\Program Files\gradle-4.0\bin` into the text box. Select new again and paste `C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\MSBuild\15.0\Bin\` into the new text box.
+Select "Path" and click edit, Select New and paste `C:\Program Files (x86)\Microsoft Visual Studio\2017\Community\MSBuild\15.0\Bin\` into the new text box.
 
 That's all for setting up PATH variables, now to set up PowerShell.
 
@@ -54,10 +49,10 @@ Make sure your location is `C:\Users\(your username here)` and type `git clone -
 From the directory where you downloaded Nova, type `.\nova.ps1 -setup`. This will download and extract MCP, decompile Minecraft 1.10, and move all the MCP files to the correct location, inject the Nova hooks into the decompiled Minecraft, and download all the C++ dependencies. This should do everything it needs to.
 
 ### Compile Nova
-Navigate to the directory that you downloaded Nova to using the steps above, and type in `..\nova.ps1 -build -buildEnvironment msvc`. This will compile Nova.
+Navigate to the directory that you downloaded Nova to using the steps above, and type in `.\nova.ps1 -build -buildEnvironment msvc`. This will compile Nova.
 
 ### Run Nova
-There's two ways to run Nova: through Gradle(perferred), and through Intellij.
+There's two ways to run Nova: through Gradle(preferred), and through Intellij.
 
 #### Gradle
 Open up your favorite terminal(PowerShell works as well), navigate to Nova's root directors, and type in `./gradlew runNova`.
