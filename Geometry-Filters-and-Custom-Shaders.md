@@ -45,8 +45,8 @@ The geometry filters are in my opinion the coolest thing about Nova's shader sys
 - A token that starts with `geometry_type::` will match objects with a certain geometry type. A list of geometry types can be found [in this file](https://github.com/NovaMods/nova-renderer/blob/chunks/src/main/java/com/continuum/nova/chunks/IGeometryFilter.java#L12).
 - A token that starts with `name::` will match objects with the given name. Names are typically the name of an entity or block. The token `name::minecraft:water` will match anything with the name `minecraft:water`
 - A token that starts with `name_part::` will match objects whose name contains the string after the ::. The token `name_part::stone` will match cobblestone, smooth stone, stone fences, etc.
-- `transparent` will match objects that are transparent
-- `not_transparent` will match objects that are not transparent
+- `transparent` will match objects that are in Minecraft's translucend render layer
+- `not_transparent` will match objects that are not in Minecraft's translucend render layer
 - `emissive` will match objects that emit light. Note that geometry filters don't take textures into account, so if you create a texture that makes dirt emissive then it won't be matched by this token
 - `not_emissive` will match objects that do not emit light. Since geometry filters ignore textures, if you create a texture that makes glowstone not emit any light then Nova will still reject glowstone for a `not_emissive` filter
 
