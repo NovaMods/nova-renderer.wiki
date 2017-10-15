@@ -93,8 +93,8 @@ Custom textures will be bound to texture units 24 - 79. The exact texture unit t
 | 0 | Color |
 | 1 | Normalmap (if available) |
 | 2 | Data (if available) |
-| 3 | Noise texture |
-| 4 | Lightmap |
+| 8 | Noise texture |
+| 9 | Lightmap |
 | 16 | shadow/shadowtex1 |
 | 17 | watershadow/shadowtex0 (if using) |
 | 18 | shadowcolor0 |
@@ -107,25 +107,17 @@ Custom textures will be bound to texture units 24 - 79. The exact texture unit t
 ## Textures bound in composite and final shaders:
 | Texture Unit | Texture |
 |---|---|
-| 0 | gcolor/colortex0 |
-| 1 | gdepth/colortex1 | 
-| 2 | gnormal/colortex2 |
-| 3 | composite/colortex3 |
-| 4 | gaux1/colortex4 |
-| 5 | gaux2/colortex5 |
-| 6 | gaux3/colortex6 |
-| 7 | gaux4/colortex7 |
-| 8 | gdepthtex/depthtex0 |
-| 9 | depthtex1 (if using) |
-| 10 | depthtex2 (if using) |
-| 16 | shadow/shadowtex1 |
-| 17 | watershadow/shadowtex0 (if using) |
-| 18 | shadowcolor0 |
-| 19 | shadowcolor1 |
-| 20 | shadowcolor2 |
-| 21 | shadowcolor3 |
-| 22 | shadowcolor4 |
-| 23 | shadowcolor5 |
+| 32 | gcolor/colortex0 |
+| 33 | gdepth/colortex1 | 
+| 34 | gnormal/colortex2 |
+| 35 | composite/colortex3 |
+| 36 | gaux1/colortex4 |
+| 37 | gaux2/colortex5 |
+| 38 | gaux3/colortex6 |
+| 39 | gaux4/colortex7 |
+| 48 | gdepthtex/depthtex0 |
+| 49 | depthtex1 (if using) |
+| 50 | depthtex2 (if using) |
 
 ## Accessing texture units
 ### GLSL 120
