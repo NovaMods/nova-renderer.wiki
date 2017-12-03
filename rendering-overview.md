@@ -101,7 +101,7 @@ Finally, Nova renders things which have no texture at all. Even through the orig
 
 The deferred pass is rendered between solid and transparent gbuffers objects. The intended use case of this pass is to let people use deferred shading with opaque objects, then forward shading with transparents. Lighting is a bit easier this way. You are, of course, free to do whatever you want here. The deferred pass has information about the main light, but nothing about block lights
 
-There are 0 - 8 defered shaderd, named `deferred`, `deferred1`, `deferred2`, etc. You can use as many or as few as you'd like
+There are 0 - 8 deferred shaders, named `deferred`, `deferred1`, `deferred2`, etc. You can use as many or as few as you'd like
 
 In these passess (and in the composite passes), you have access to the color attachments from the shader that most recently wrote to that attachment. For example, if you;re in `deferred3` and `deferred2` wrote to attachments 0 and 1, `deferred1` wrote to attachment 2, and `deferred` wrote to all attachments, then `colortex0` and `colortex1` would have data from `deferred2`, `colortex2` would have data from `deferred1`, and the other color textures would have data from `deferred`. If a shader doesn't write to an attachment, then that attachment's contents are preserved
 
@@ -127,8 +127,7 @@ If you use any custom textures, those will be bound in this pass. If you use the
 
 ## Deferred lights
 * Programs used:
-  * `gbuffers_basic`
-  * `gbuffers_clouds`
+  * `light`
 * Number of color attachments: 8
 * Bound textures
   * Noise texture
@@ -143,8 +142,7 @@ The deferred lights are rendered additively, meaning whatever gets computed in t
 
 ## Composite passes
 * Programs used:
-  * `gbuffers_basic`
-  * `gbuffers_clouds`
+  * `composite`
 * Number of color attachments: 8
 * Bound textures
   * Noise texture
@@ -155,3 +153,21 @@ The deferred lights are rendered additively, meaning whatever gets computed in t
   * All 8 framebuffer attachments
 
 The composite passes are the way `shadersmod` originally implemented deferred shading, and they can still be used for that today. They have full access to the main light's lighting information
+
+There are 0 - 8 composite shaders, named `composite`, `composite1`, `composite2`, etc. You can use as many or as few as you'd like
+
+In these passess you have access to the color attachments from the shader that most recently wrote to that attachment. For example, if you;re in `composite3` and `composite2` wrote to attachments 0 and 1, `composite1` wrote to attachment 2, and `composite` wrote to all attachments, then `colortex0` and `colortex1` would have data from `composite2`, `colortex2` would have data from `composite1`, and the other color textures would have data from `composite`. If a shader doesn't write to an attachment, then that attachment's contents are preserved
+
+## Final pass
+* Programs used:
+  * `final`
+* Number of color attachments: 1
+* Bound textures
+  * Noise texture
+  * Shadowmap with everything
+  * Shadowmap without transparent objects
+  * Shadow color attachment 1
+  * Shadow color attachment 2
+  * All 8 framebuffer attachments
+
+This pass is similar to the composite pass, except that it outputs to the swapchain rather than to one of Nova's framebuffers. This pass is commonly used for color grading, tonemapping, film grain, and other postprocessing effects
