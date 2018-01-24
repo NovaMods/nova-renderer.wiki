@@ -95,8 +95,6 @@ By default, every shader program can write to every buffer. Data in the buffers 
 | shadowColor0Mipmap | bool | true | Enable mipmapping for the first shadow color texture | Yes |
 | shadowcolor1Mipmap | bool | true | Enable mipmapping for the second shadow color texture | No |
 | shadowColor1Mipmap | bool | true | Enable mipmapping for the second shadow color texture | Yes |
-| shadowcolor2Mipmap | bool | true | Enable mipmapping for the third shadow color texture | No |
-| shadowcolor3Mipmap | bool | true | Enable mipmapping for the fourth shadow color texture | No |
 | shadowtexNearest | bool | true | Use a point filter for the first shadow depth texture | Yes |
 | shadowtex0Nearest | bool | true | Use a point filter for the first shadow depth texture | No |
 | shadow0MinMagNearest | bool | true | Use a point filter for the first shadow depth texture | Yes |
@@ -108,8 +106,6 @@ By default, every shader program can write to every buffer. Data in the buffers 
 | shadowcolor1Nearest | bool | true | Use a point filter for the second shadow color texture | No |
 | shadowColor1Nearest | bool | true | Use a point filter for the second shadow color texture | Yes |
 | shadowColor1MinMagNearest | bool | true | Use a point filter for the second shadow color texture | Yes |
-| shadowcolor2Nearest | bool | true | Use a point filter for the third shadow color texture | No |
-| shadowcolor3Nearest | bool | true | Use a point filter for the fourth shadow color texture | No |
 
 You'll notice that there are a number of redundant shadow options. If you use GLSL 120, I keep these options active in order to maintain compatibility. If you use GLSL 450, however, I eliminate the redundant options. Don't worry, Nova will warn you if you try to use a removed option in GLSL 450
 
