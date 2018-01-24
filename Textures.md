@@ -79,55 +79,111 @@ Here's a list of all the texture in each texture atlas:
 Textures whose name begins with `minecraft:` are simply textures loaded from the Minecraft jar, no processing applied.
 
 # Using Textures
-The textures in Nova are bound to texture units. In gbuffers shaders, the color texture is always bound to texture unit 0, the normalmap to texture unit 1, and the data texture to texture unit 2. For shaders which do not support normalmapping, such as `gbuffers_basic` and `gui_text` to name a couple in the default shader setup, no garuntees are made about the contents of texture units 1 and 2.
+Textures are bound in different ways depending on your shading language.
 
-In composite and final shaders, the framebuffer attachments are bound in order to texture units 0 - 7. `colortex0` is in texture unit 0, `colortex1` is in texture unit 1, etc. The depth textures are bound to texture unit 8 (`gdepthtex`/`depthtex0`), texture unit 9 (`depthtex1`), and texture unit 10 (`depthtex2`)
+In GLSL 120 and HLSL, the textures are bound based on their name. This is the way Optifine Shaders and Bedrock Shaders work. 
 
-The shadow textures, which are available when you're not drawing GUI elements, are bound to texture units 16 - 23. The solids shadowmap is bound to texture unit 16, the transparent shadow map (if used) is bound to texture unit 17, then the shadow color attachments are bound in order to texture units 18 - 23.
+In GLSL for Vulkan, the textures are bound based on their descriptor set and their binding within that set. The texture name is irrelevant. The descriptor sets and binging points are listed below. While I have tried to keep each texture in the same descriptor set across shaders, the different requirements of each shader mean that I didn't always succeed.
 
-Custom textures will be bound to texture units 24 - 79. The exact texture unit they're bound to depends on the order that they're declared in your shader (in GLSL 120) or the binding point you specify (in GLSL 450)
+## Textures bound in shadow shaders:
+| Descriptor Set | Binding | Texture | 
+|---|---|---|
+| 0 | 0 | noisetex |
+| 2 | 0 | Color |
+| 2 | 1 | Normalmap (if available) |
+| 2 | 2 | Data (if available) |
+| 2 | 3 | Lightmap (if available) |
+| 3 | 0 | Custom texture 1 |
+| 3 | 1 | Custom texture 2 | 
+| 3 | 2 | Custom texture 3 | 
+| 3 | 3 | Custom texture 4 |
 
-## Textures bound in gbuffers shaders:
-| Texture Unit | Texture |
-|---|---|
-| 0 | Color |
-| 1 | Normalmap (if available) |
-| 2 | Data (if available) |
-| 8 | Noise texture |
-| 9 | Lightmap |
-| 16 | shadow/shadowtex1 |
-| 17 | watershadow/shadowtex0 (if using) |
-| 18 | shadowcolor0 |
-| 19 | shadowcolor1 |
-| 20 | shadowcolor2 |
-| 21 | shadowcolor3 |
-| 22 | shadowcolor4 |
-| 23 | shadowcolor5 |
+## Textures bound in opaque gbuffers shaders:
+| Descriptor Set | Binding | Texture |
+|---|---|---|
+| 0 | 0 | noisetex |
+| 2 | 0 | Color |
+| 2 | 1 | Normalmap (if available) |
+| 2 | 2 | Data (if available) |
+| 2 | 3 | Lightmap (if available) |
+| 3 | 0 | Custom texture 1 |
+| 3 | 1 | Custom texture 2 | 
+| 3 | 2 | Custom texture 3 | 
+| 3 | 3 | Custom texture 4 |
+| 4 | 0 | shadow/shadowtex1 |
+| 4 | 1 | watershadow/shadowtex0 |
+| 4 | 2 | shadowcolor0 |
+| 4 | 3 | shadowcolor1 |
 
-## Textures bound in composite and final shaders:
-| Texture Unit | Texture |
-|---|---|
-| 32 | gcolor/colortex0 |
-| 33 | gdepth/colortex1 | 
-| 34 | gnormal/colortex2 |
-| 35 | composite/colortex3 |
-| 36 | gaux1/colortex4 |
-| 37 | gaux2/colortex5 |
-| 38 | gaux3/colortex6 |
-| 39 | gaux4/colortex7 |
-| 48 | gdepthtex/depthtex0 |
-| 49 | depthtex1 (if using) |
-| 50 | depthtex2 (if using) |
+## Textures bound in transparent gbuffers shaders:
+| Descriptor Set | Binding | Texture |
+|---|---|---|
+| 0 | 0 | noisetex |
+| 2 | 0 | Color |
+| 2 | 1 | Normalmap (if available) |
+| 2 | 2 | Data (if available) |
+| 2 | 3 | Lightmap (if available) |
+| 3 | 0 | Custom texture 1 |
+| 3 | 1 | Custom texture 2 | 
+| 3 | 2 | Custom texture 3 | 
+| 3 | 3 | Custom texture 4 |
+| 4 | 0 | shadow/shadowtex1 |
+| 4 | 1 | watershadow/shadowtex0 |
+| 4 | 2 | shadowcolor0 |
+| 4 | 3 | shadowcolor1 |
+| 5 | 0 | gaux1 |
+| 5 | 1 | gaux2 |
+| 5 | 2 | gaux3 |
+| 5 | 3 | gaux4 |
+| 6 | 0 | depthtex0 |
+| 6 | 1 | depthtex1 |
+| 6 | 2 | depthtex2 |
+
+## Textures bound in deferred, composite, and final shaders:
+| Descriptor Set | Binding | Texture |
+|---|---|---|
+| 0 | 0 | noisetex |
+| 2 | 0 | gcolor/colortex0 |
+| 2 | 1 | gdepth/colortex1 | 
+| 2 | 2 | gnormal/colortex2 |
+| 2 | 3 | composite/colortex3 |
+| 3 | 0 | gaux1/colortex4 |
+| 3 | 1 | gaux2/colortex5 |
+| 3 | 2 | gaux3/colortex6 |
+| 3 | 3 | gaux4/colortex7 |
+| 4 | 0 | shadow/shadowtex1 |
+| 4 | 1 | watershadow/shadowtex0 |
+| 4 | 2 | shadowcolor0 |
+| 4 | 3 | shadowcolor1 |
+| 5 | 0 | gdepthtex/depthtex0 |
+| 5 | 1 | depthtex1 (if using) |
+| 5 | 2 | depthtex2 (if using) |
+
+## Textures bound in deferred light shaders:
+| Descriptor Set | Binding | Texture |
+|---|---|---|
+| 0 | 0 | noisetex |
+| 2 | 0 | gcolor/colortex0 |
+| 2 | 1 | gdepth/colortex1 | 
+| 2 | 2 | gnormal/colortex2 |
+| 2 | 3 | composite/colortex3 |
+| 3 | 0 | gaux1/colortex4 |
+| 3 | 1 | gaux2/colortex5 |
+| 3 | 2 | gaux3/colortex6 |
+| 3 | 3 | gaux4/colortex7 |
+| 4 | 0 | gdepthtex/depthtex0 |
+| 4 | 1 | depthtex1 (if using) |
+| 4 | 2 | depthtex2 (if using) |
 
 ## Accessing texture units
 ### GLSL 120
-If you're using GLSL 120, you'll have to use the naming conventions laid down by the Shaders Mod. Nova will inject `layout` statements into your code when it transpiles your shader to GLSL 450 and everything should be beautful
+If you're using GLSL 120, you'll have to use the naming conventions laid down by the Shaders Mod. Nova will inject `layout` statements into your code when it transpiles your shader to GLSL for Vulkan
 
-### GLSL 450
-Add `layout(binding = x)` statements to your texture uniform variables, where `x` is the binding point of the texture you want to use. For example, to access the color texture, normalmap, and data texture you'd have a block like:
+### GLSL for Vulkan
+Add `layout(set = x, binding = y)` statements to your texture uniform variables, where `x` is the binding point of the texture you want to use. For example, to access the color texture, normalmap, and data texture you'd have a block like:
 
 ```glsl
-layout(location = 0) uniform sampler2D colorTexture;
-layout(location = 1) uniform sampler2D normalmap;
-layout(location = 2) uniform sampler2D dataTexture;
+layout(set = 2, location = 0) uniform sampler2D colorTexture;
+layout(set = 2, location = 1) uniform sampler2D normalmap;
+layout(set = 2, location = 2) uniform sampler2D dataTexture;
 ```
