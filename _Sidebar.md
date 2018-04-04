@@ -14,7 +14,10 @@
 
 * Nova-Specific Files
     * [Nova Settings](https://github.com/NovaMods/nova-renderer/wiki/Nova-Settings)
-    * [Geometry Filters and Custom Shaders](https://github.com/NovaMods/nova-renderer/wiki/Geometry-Filters-and-Custom-Shaders)
+    * Tutorials
+        * [The Render Graph](https://github.com/NovaMods/nova-renderer/wiki/The-Render-Graph)
+        * [Pipelines and Materials](https://github.com/NovaMods/nova-renderer/wiki/Pipelines-and-Materials)
+        * [Geometry Filters](https://github.com/NovaMods/nova-renderer/wiki/Geometry-Filters)
 
 * Legacy Files
     * [Legacy Shaderpacks](https://github.com/NovaMods/nova-renderer/wiki/Shaderpacks)
