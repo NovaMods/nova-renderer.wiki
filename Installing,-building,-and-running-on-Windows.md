@@ -42,7 +42,7 @@ Select "Path" and click edit, Select New and paste `C:\Program Files (x86)\Micro
 That's all for setting up PATH variables.
 
 ### Clone the Git Repo
-Make sure your location is `C:\Users\(your username here)` and type `git clone -b chunks https://github.com/NovaMods/nova-renderer.git`. This will download the Nova project files onto your computer. Then, type in `Set-Location nova-renderer`. This will set your current working directory (CWD) to the directory where Nova is.
+`cd` to your favorite directory and type `git clone https://github.com/NovaMods/nova-renderer.git`. This will download the Nova project files onto your computer. Then, type in `Set-Location nova-renderer`. This will set your current working directory (CWD) to the directory where Nova is.
 
 ### Set up Nova
 From the directory where you downloaded Nova, type `.\gradlew setup`. This will download and extract MCP, decompile Minecraft 1.10, and move all the MCP files to the correct location, inject the Nova hooks into the decompiled Minecraft, and download all the C++ dependencies. This should do everything it needs to, except that it uses a patch file that's constantly broken so this step will fail.
