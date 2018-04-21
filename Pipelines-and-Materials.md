@@ -38,7 +38,7 @@ In Bedrock (and also in Nova), you can declare a bunch of "states" (this is a ba
 | State name | Description |
 |---|---|
 | Blending | Enables blending. Blending parameters are controlled by various attributes in a pipeline, which we will see shortly |
-| InvertCuling | Culls the front faces instead of the back faces |
+| InvertCulling | Culls the front faces instead of the back faces |
 | DisableCulling | Turns off face culling entirely. Can be useful for blocks that aren't fully opaque, like leaves or glass |
 | DisableDepthWrite | This pipeline won't write to the depth buffer |
 | DisableDepthTest | This pipeline won't perform a depth test |
@@ -214,3 +214,5 @@ Pretty simple - this material renders its objects twice, once for the depth pre 
 The name of a material is the filename of the materials. If `Particles.mat` is the filename, then it defines a material called `Particles`.
 
 The last part of a material is the `filter`. This tells Nova which objects should be drawn by this material. You can find a full write on Nova's filters [here](https://github.com/NovaMods/nova-renderer/wiki/Geometry-Filters), but for the purposes of this material know that we're rendering all the particles.
+
+There's one rule to how you can bind things: `NovaPerModelUBO` MUST be bound to a descriptor set that only has one binding.
