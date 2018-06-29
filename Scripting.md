@@ -1,5 +1,5 @@
 # Scripting
-One of the biggest limitations of esiting shader implementations is that you can only execute code on the GPU. Doing work on the CPU simply isn't an option. This severly limits what shaderpack authors can do, both in terms of features and performance. Nova aims to change that.
+One of the biggest limitations of existing shader implementations is that you can only execute code on the GPU. Doing work on the CPU simply isn't an option. This severly limits what shaderpack authors can do, both in terms of features and performance. Nova aims to change that.
 
 This page describes a future feature of Nova. It isn't accurate with the existing code and does not currently work - and everything here is subject to change
 
