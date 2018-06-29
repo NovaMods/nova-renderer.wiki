@@ -8,6 +8,7 @@
 * General Documentation
     * [Installing, building, and running on Windows](https://github.com/NovaMods/nova-renderer/wiki/Installing,-building,-and-running-on-Windows)
     * [Rendering Overview](https://github.com/NovaMods/nova-renderer/wiki/rendering-overview)
+    * [Scripting Overview](https://github.com/NovaMods/nova-renderer/wiki/scripting)
 
 * Bedrock Files
     * [Simple Material File](https://github.com/NovaMods/nova-renderer/wiki/Bedrock-Shaders-Simple-Material-File-Walkthrough)
