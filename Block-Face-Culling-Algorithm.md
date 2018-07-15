@@ -15,3 +15,4 @@ Blocks are a collection of faces.
     * Might need a water-specific rule, a stained-glass-specific rule, and others. Will have to investigate
 
 Nova may need something to examine a chunk for pockets or transparents that aren't visible to the player. If there's a clump of air that's fully enclosed, there's no need to render any of its faces. This probably won't be important, but we'll have to see
+

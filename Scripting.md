@@ -37,3 +37,4 @@ This function is called before every pass. It returns a boolean value indicating
 
 ### before_pass
 Called before the renderpass is processed by Nova. This is where you'd issues custom drawcalls, such as rendering the bounding volume of a fluid simulation. This is also where you would do things such as setting up the camera for a shadow pass or updating a UBO with information that changes during gameplay
+

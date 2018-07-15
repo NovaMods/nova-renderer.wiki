@@ -216,3 +216,4 @@ The name of a material is the filename of the materials. If `Particles.mat` is t
 The last part of a material is the `filter`. This tells Nova which objects should be drawn by this material. You can find a full write on Nova's filters [here](https://github.com/NovaMods/nova-renderer/wiki/Geometry-Filters), but for the purposes of this material know that we're rendering all the particles.
 
 There's one rule to how you can bind things: `NovaPerModelUBO` MUST be bound to a descriptor set that only has one binding.
+

@@ -17,3 +17,4 @@ The View also uploads data to the GPU. This is so I don't have to try and manage
 
 ## Summary
 Nova injects some code into Minecraft to send any changes in data to Nova. The Data Model receives and stores the changed data, and optionally reloads resources if needed. The View requests resources from the Data Model, then uploads those resources to the GPU and uses then when rendering.
+

@@ -187,3 +187,4 @@ layout(set = 2, location = 0) uniform sampler2D colorTexture;
 layout(set = 2, location = 1) uniform sampler2D normalmap;
 layout(set = 2, location = 2) uniform sampler2D dataTexture;
 ```
+

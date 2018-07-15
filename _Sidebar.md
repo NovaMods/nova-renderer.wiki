@@ -6,7 +6,7 @@
     * [Blog](https://continuum.graphics/blog/?category=Nova)
 
 * General Documentation
-    * [Installing, building, and running on Windows](https://github.com/NovaMods/nova-renderer/wiki/Installing,-building,-and-running-on-Windows)
+    * [Installing, building, and running Nova](https://github.com/NovaMods/nova-renderer/wiki/Installing,-building,-and-running)
     * [Rendering Overview](https://github.com/NovaMods/nova-renderer/wiki/rendering-overview)
     * [Scripting Overview](https://github.com/NovaMods/nova-renderer/wiki/scripting)
 
