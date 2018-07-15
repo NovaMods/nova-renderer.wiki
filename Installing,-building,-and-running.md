@@ -43,7 +43,7 @@ From the directory where you downloaded Nova, type `cd mod`, then `./gradlew set
 
 From your command line, type in `git submodule init`, then `git submodule update`. This will fetch Nova's dependencies and will take some time
 
-One last thing - Forge's splash screen makes a lot of OpenGL calls, which crashes since Nova removes Minecraft's OpenGL context. You need to disable Forge's splash screen by opening the file `run/splash.properties` and changing the line `enabled=true` to `enabled=false`
+One last thing - Forge's splash screen makes a lot of OpenGL calls, which crashes since Nova removes Minecraft's OpenGL context. You need to disable Forge's splash screen by opening the file `run/config/splash.properties` and changing the line `enabled=true` to `enabled=false`
 
 ### Compile Nova's Native Code
 Open the directory `native/src` in CLion. CLion may or may not import the CMakeLists.txt. If it doesn't, make a minor edit to the CMakeLists.txt file (such as changing from a debug build to a release one) and CLion should offer to enable auto-reloading of the CMake file.
