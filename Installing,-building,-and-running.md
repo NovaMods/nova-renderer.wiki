@@ -66,4 +66,4 @@ You should be able to run `./gradlew build -PenableCrossBuild`
 Iif it works you should again have a jar in build/libs that ends with -all. And it is going to work on all platforms!
 
 ### A note about OSX
-Vulkan does not run currently on OSX, so nova does not.
+Vulkan does not run currently on OSX, so Nova does not.
