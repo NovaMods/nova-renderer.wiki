@@ -63,7 +63,7 @@ In your `mod` folder under the repo root create a file called `private-data.grad
 VulkanDllLocation = "<path/to/your/vulkan-1.dll>"
 ```
 You should be able to run `./gradlew build -PenableCrossBuild`
-Again, if it works you should again have a jar in build/libs that ends with -all. And it is going to work on all platforms.
+Iif it works you should again have a jar in build/libs that ends with -all. And it is going to work on all platforms!
 
 ### A note about OSX
 Vulkan does not run currently on OSX, so nova does not.
