@@ -40,7 +40,7 @@ Run it after you've made changes to the code.
 
 ## Building
 Run `gradlew build` to build a release jar. You'll find the jars in build/libs/, the one you want is the one that ends with `-all` (for example `nova-renderer-1.0-SNAPSHOT-all.jar`)
-You can now put this jar in the mods folder and using it with forge 1.12.
+You can now put this jar in the mods folder and use it with forge 1.12.
 The jar you have built will only run on your OS, so a jar built on Windows will not work on Linux. See below how to make it run everywhere.
 
 ## Cross building
