@@ -18,7 +18,7 @@ With that in mind, let's get started!
 ## Preparing
 You need a few things to run nova:
 1. the [VulkanSDK](https://vulkan.lunarg.com/sdk/home) (Or via your package manager)
-2. Windows only: [MinGW-W64](https://sourceforge.net/projects/mingw-w64/) (be sure to select threading model posix while installing!)
+2. Windows only: [MinGW-W64](https://sourceforge.net/projects/mingw-w64/) (**be sure to select threading model posix while installing!**)
 3. Linux only: Development libraries for your windowing system (X11 etc)
 4. Git
 5. GCC 7 (its the only official supported one, however later versions may work, clang might also work)
