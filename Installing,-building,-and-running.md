@@ -1,5 +1,4 @@
-So, you want to run Nova, eh? There's a couple things you need to know:
-
+# Important
 ### Nova is not performant **yet**
 Nova is still very early in development. Performance is important but it is far from the only concern. Talking about performance now is like talking about where a three-month-old baby will go to college when she's eighteed. It's important, yet, but there's more pressing concerns
 
@@ -14,47 +13,57 @@ Compiling Nova yourself will not give you early access to any features - it'll g
 
 With that in mind, let's get started!
 
-### Before we start...
-Nova relies on a number of other programs being installed onto your hard drive:
-* C++ compiler - Right now, Nova only compiles with GCC or clang. If you're on Linux you can install these through your package manger, but on Windows your best bet is installing MinGW-w64. I (DethRaid) use version `x86_64-7.2.0-posix-seh-rt_v5-rev1` - any newer version should work fine
-* [Vulkan SDK](https://lunarg.com/vulkan-sdk/) - Nova is a Vulkan renderer, so you need Vulkan
-* [Git](https://git-scm.com/) - download Nova and dependencies
-* [CMake](https://cmake.org/download/) - build C++ code
-* [Java JDK](http://www.oracle.com/technetwork/java/javase/downloads/jdk8-downloads-2133151.html) - (in case you didn't already have it)
-* IntelliJ - You'll need some way to edit Java code, and the development team all uses IntelliJ. Use this and you won't run into problems that no one knowns how to solve
-* CLion - Again, not strictly required, but this is what the dev team uses to edit C++ code
+***
+# Running and building
+## Preparing
+You need a few things to run nova:
+1. the [VulkanSDK](https://vulkan.lunarg.com/sdk/home) (Or via your package manager)
+2. Windows only: [MinGW-W64](https://sourceforge.net/projects/mingw-w64/) (be sure to select threading model posix while installing!)
+3. Linux only: Development libraries for your windowing system (X11 etc)
+4. Git
+5. GCC 7 (its the only official supported one, however later versions may work, clang might also work)
+6. [CMake](https://cmake.org/download/) (Or via your package manager)
 
-### Installation of Programs:
-#### MinGW-w64 (Windows only)
-MinGW has a nice installer that guides you through everything. Before sure you've selected version 7.2.0 rev1 or higher, a posix thread model and a seh exception model, and install!
+Now you are ready for compiling nova. The steps below are valid for windows and linux, but may need to be adjusted a little bit for the system. Its assumed that you have a little bit experience when it comes to using commands.
+```bash
+git clone --recurse-submodules -b vulkan https://github.com/NovaMods/nova-renderer # Downloads this repo into nova-render, at the moment we are cloning the vulkan branch
+cd nova-renderer
+cd mod
+gradlew setupDecompWorkspace
+```
+You are now in the forge mod root directory.
 
-#### Git (Windows instructions)
-Download the git installer and go through the installation process. Be sure to select that you want to either add git to the PATH for the current user or that it should be added to the PATH system-wide
+## Running
+Things get much simpler from here.
+Just run `gradlew runClient` and watch the magic happen. When this is executed for the first time it may take a long while. After that it gets much faster when being run again.
+Run it after you've made changes to the code.
 
-On Linux you can install `gcc` and `git` through your system's package manager
+## Building
+Run `gradlew build` to build a release jar. You'll find the jars in build/libs/, the one you want is the one that ends with `-all` (for example `nova-renderer-1.0-SNAPSHOT-all.jar`)
+You can now put this jar in the mods folder and using it with forge 1.12.
+The jar you have built will only run on your OS, so a jar built on Windows will not work on Linux. See below how to make it run everywhere.
 
-All other programs should install without any required option changes.
+## Cross building
+This is an expert section. Cross building is only possible on a 64bit Linux. You'll need mingw-64 for that. <br>
+On Ubuntu install `mingw-w64 mingw-w64-x86-64-dev` and make sure the following command runs fine:
+```
+x86_64-w64-mingw32-gcc-posix --version
+```
+it should give you something like
+```
+x86_64-w64-mingw32-gcc-posix (GCC) 7.3-posix 20180506
+Copyright (C) 2017 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+```
+If that works  fine move on. The next thing is a bit tricky. You need a copy of `vulkan-1.dll`, you can get it from the installation of the VulkanSDK under windows. Its up to you how to get this file, we are not allowed to ship it.
+Got it? Good.
+In your `mod` folder under the repo root create a file called `private-data.gradle`. Put the following in it:
+```groovy
+VulkanDllLocation = "<path/to/your/vulkan-1.dll>"
+```
+You should be able to run `./gradlew build -PenableCrossBuild`
+Again, if it works you should again have a jar in build/libs that ends with -all. And it is going to work on all platforms.
 
-### Clone the Git Repo
-`cd` to your favorite directory and type `git clone https://github.com/NovaMods/nova-renderer.git`. This will download the Nova project files onto your computer. Then, type in `cd nova-renderer`. This will set your current working directory (CWD) to the directory where Nova is.
-
-### Set up Nova
-From the directory where you downloaded Nova, type `cd mod`, then `./gradlew setupDecompWorkspace`. This will set up Forge for Miencraft 1.12.2. Once that command finishes, open the `build.gradle` file in the `mod` directory in IntelliJ. Be sure to tell IntelliJ to open it as a project, not as a single file. When you see the popup for the Gradle project settings, check "Enable auto-refresh" and click "Ok". When IntelliJ finishes importing the project close it. Go back to your command line and type in `./gradlew genIntellijRuns`. This will generate run targets for IntelliJ. When that finishes open IntelliJ again and note the `Minecraft Client` and `Minecraft Server` run targets. You can ignore `Minecraft Server` since Nova is a client-only mod.
-
-From your command line, type in `git submodule init`, then `git submodule update`. This will fetch Nova's dependencies and will take some time
-
-One last thing - Forge's splash screen makes a lot of OpenGL calls, which crashes since Nova removes Minecraft's OpenGL context. You need to disable Forge's splash screen by opening the file `run/config/splash.properties` and changing the line `enabled=true` to `enabled=false`
-
-### Compile Nova's Native Code
-Open the directory `native/src` in CLion. CLion may or may not import the CMakeLists.txt. If it doesn't, make a minor edit to the CMakeLists.txt file (such as changing from a debug build to a release one) and CLion should offer to enable auto-reloading of the CMake file.
-
-When the CMake file is loaded, select the `nova-renderer` build target from the drop-down in the upper right. Compile this build target through either pressing `CTRL+F9` or using the menu. This will take some time since Nova has many dependencies.
-
-After CLion is done compiling Nova, copy the files `libnova-renderer.dll` and `libnova_profiler.dll` (if you're on Windows) or `libnova-renderer.so` and `libnova_profiler.so` (if you're on Linux) to the `run` folder in the root of the Nova repository
-
-### Run Nova
-Go back to IntelliJ and run the `Minecraft Client` run target. The Minecraft window will open, and it will show pure white for a time. After a little bit you'll see the main menu. The rotating background won't be present, just a pure blue background. The buttons and text should all render nicely, though
-
-From here you can mess around in the menus or load into a world. Be aware that you may run into a lot of crashes 
-
-If you encounter any sort of error or crash, please create [a GitHub issue](https://github.com/NovaMods/nova-renderer/issues/new) with as much information as possible - describe what happened and what you expected to happen, include the `nova.log` and `latest.log` files from your log directory, etc
+### A note about OSX
+Vulkan does not run currently on OSX, so nova does not.
