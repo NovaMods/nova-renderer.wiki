@@ -23,6 +23,7 @@ You need a few things to run nova:
 4. Git
 5. GCC 7 (its the only official supported one, however later versions may work, clang might also work)
 6. [CMake](https://cmake.org/download/) (Or via your package manager)
+7. [Python 2.7](https://www.python.org/downloads/release/python-2715/) (Or via your package manager, do not use 3 for now!)
 
 Now you are ready for compiling nova. The steps below are valid for windows and linux, but may need to be adjusted a little bit for the system. Its assumed that you have a little bit experience when it comes to using commands.
 ```bash
