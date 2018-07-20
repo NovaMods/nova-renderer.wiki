@@ -21,3 +21,12 @@
 * Use Java 8. Take full advantage of the features it provides.
 * Java beans are the worst. Don't blindy write getters and setters for every instance variable. Only write getters and setters if they're necessary for the class to function. Blindly writing them for every instance variable is inefficient and compromises encapsulation.
 * I use camelCase for method and variable names and CapitalCamelCase for class and interface names. This is pretty much the Java standard, so let's all use it as well.
+
+# Logging
+Nova has the following log levels (in both languages):
+* FATAL: The application literally cannot continue past this point and the only option is to die
+* ERROR: Mostly useful for validation errors in the shaderpack loader, this is when something went wrong that the user could reasonably fix, and the program can reasonably run without it
+* WARN/WARNING: The user did something sub-optimal, but we can continue reasonably well from here
+* INFO: Stuff of passing interest to the user or to us. INFO level logs DO NOT happen once per frame. They should be either the result of a user action or the result of something that happens every few seconds
+* DEBUG: Stuff that is helpful for the user or us to figure out what they did wrong. DEBUG level logs DO NOT happen once per frame. Could be more verbose information about how Nova loads their shaderpack, more detailed info about what's on screen and how it's being rendered, etc
+* TRACE: Stuff that is helpful for deep debugging. Mostly for us. TRACE level logs can happen once or more per frame and can do things like printing out the values of Vulkan handles or other useful things that are pretty low level
