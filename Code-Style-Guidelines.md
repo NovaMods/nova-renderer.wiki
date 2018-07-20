@@ -10,7 +10,7 @@
 * Never have an empty catch block. Never. At the bare minimum, catch blocks should log the exceptions so we know what went wrong.
  
 # C++ Guidelines
-* Use C++14. We're not writing C-with-classes. Take full advantage of modern C++'s language features.
+* Use C++17. We're not writing C-with-classes. Take full advantage of modern C++'s language features.
 * I use snake_case for naming methods, classes, variables, whatever. I'd prefer that you also use snake_case, but it's fine if you don't.
 * Do not use Hungarian notation. Don't even put "m_" in front of member variable names. The only exception is putting "i" in front of interface names.
 * Comments should be written in the doxygen style.
