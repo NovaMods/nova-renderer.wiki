@@ -29,3 +29,4 @@
     * [Block Face Culling Algorithm](https://github.com/NovaMods/nova-renderer/wiki/Block-Face-Culling-Algorithm)
     * [Sending data from Java code to C++ code](https://github.com/NovaMods/nova-renderer/wiki/Sending-data-from-Java-code-to-native-code)
     * [Architecture](https://github.com/NovaMods/nova-renderer/wiki/Architecture)
+    * [C++ Smart Pointer Usage](https://github.com/NovaMods/nova-renderer/wiki/Smart-Pointer-Guidelines)
